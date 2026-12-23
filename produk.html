@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Produk - Admin Kopi Banua</title>
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    />
+  </head>
+
+  <body class="bg-body-tertiary">
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-md bg-primary" data-bs-theme="dark">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html"> Kopi Banua Admin </a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#menuAdmin"
+          aria-controls="menuAdmin"
+          aria-expanded="false"
+          aria-label="Buka menu"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menuAdmin">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html"> Dashboard </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link active" href="produk.html"> Produk </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="../kopi-banua/index.html">
+                Lihat Etalase
+              </a>
+            </li>
+          </ul>
+
+          <button
+            class="btn btn-sm btn-outline-light ms-md-3 my-2 my-md-0"
+            id="ganti-mode"
+            type="button"
+          >
+            Mode Gelap
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="container py-4">
+      <h1 class="h3 mb-4">Produk</h1>
+
+      <div class="row g-4">
+        <!-- FORM TAMBAH PRODUK -->
+        <div class="col-lg-5">
+          <div class="card shadow-sm">
+            <div class="card-header text-bg-success py-3">
+              <h2 class="h5 mb-0">Tambah Produk</h2>
+            </div>
+
+            <div class="card-body">
+              <form id="form-produk" class="needs-validation" novalidate>
+                <div class="mb-3">
+                  <label for="nama-produk" class="form-label">
+                    Nama Produk
+                  </label>
+
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="nama-produk"
+                    placeholder="Contoh: Kopi Susu Gula Aren"
+                    required
+                    minlength="3"
+                  />
+
+                  <div class="invalid-feedback">
+                    Nama produk minimal 3 huruf.
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="harga-produk" class="form-label"> Harga </label>
+
+                  <div class="input-group has-validation">
+                    <span class="input-group-text">Rp</span>
+
+                    <input
+                      type="number"
+                      class="form-control"
+                      id="harga-produk"
+                      placeholder="Contoh: 18000"
+                      required
+                      min="1000"
+                      step="1"
+                    />
+
+                    <div class="invalid-feedback">Harga minimal Rp1.000.</div>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="kategori-produk" class="form-label">
+                    Kategori
+                  </label>
+
+                  <select class="form-select" id="kategori-produk" required>
+                    <option value="" selected disabled>
+                      Pilih kategori...
+                    </option>
+
+                    <option value="Kopi">Kopi</option>
+                    <option value="Non-Kopi">Non-Kopi</option>
+                    <option value="Camilan">Camilan</option>
+                  </select>
+
+                  <div class="invalid-feedback">Pilih salah satu kategori.</div>
+                </div>
+
+                <button type="submit" class="btn btn-success">
+                  Simpan Produk
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- DAFTAR PRODUK -->
+        <div class="col-lg-7">
+          <div class="card shadow-sm">
+            <div
+              class="card-header text-bg-primary d-flex justify-content-between align-items-center py-3"
+            >
+              <h2 class="h5 mb-0">Daftar Produk</h2>
+
+              <span class="badge text-bg-light" id="jumlah-produk">
+                0 Produk
+              </span>
+            </div>
+
+            <div class="card-body p-0">
+              <div class="table-responsive">
+                <table
+                  class="table table-striped table-hover align-middle mb-0"
+                >
+                  <thead>
+                    <tr>
+                      <th>Nama</th>
+                      <th>Kategori</th>
+                      <th class="text-end">Harga</th>
+                      <th class="text-end">Aksi</th>
+                    </tr>
+                  </thead>
+
+                  <tbody id="isi-produk">
+                    <!-- Produk diisi oleh admin.js -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- TOAST -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+      <div
+        class="toast text-bg-success"
+        id="toastInfo"
+        role="status"
+        aria-live="polite"
+      >
+        <div class="toast-body" id="toastPesan">Produk berhasil disimpan.</div>
+      </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/admin.js"></script>
+  </body>
+</html>
